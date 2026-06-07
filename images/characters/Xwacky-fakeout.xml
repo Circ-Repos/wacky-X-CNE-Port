@@ -1,0 +1,63 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="Xwacky-fakeout.png">
+	<!-- Created with Adobe Animate version 22.0.0.93 -->
+	<!-- http://www.adobe.com/products/animate.html -->
+	<SubTexture name="Intro10000" x="2" y="2" width="176" height="220"/>
+	<SubTexture name="Intro10001" x="2" y="2" width="176" height="220"/>
+	<SubTexture name="Intro10002" x="2" y="2" width="176" height="220"/>
+	<SubTexture name="Intro10003" x="180" y="2" width="176" height="220"/>
+	<SubTexture name="Intro10004" x="358" y="2" width="176" height="220"/>
+	<SubTexture name="Intro10005" x="536" y="2" width="176" height="220"/>
+	<SubTexture name="Intro10006" x="714" y="2" width="176" height="220"/>
+	<SubTexture name="Intro10007" x="714" y="2" width="176" height="220"/>
+	<SubTexture name="Intro10008" x="714" y="2" width="176" height="220"/>
+	<SubTexture name="Intro10009" x="714" y="2" width="176" height="220"/>
+	<SubTexture name="Intro10010" x="714" y="2" width="176" height="220"/>
+	<SubTexture name="Intro10011" x="714" y="2" width="176" height="220"/>
+	<SubTexture name="Intro10012" x="714" y="2" width="176" height="220"/>
+	<SubTexture name="Intro10013" x="714" y="2" width="176" height="220"/>
+	<SubTexture name="Intro10014" x="714" y="2" width="176" height="220"/>
+	<SubTexture name="Intro10015" x="714" y="2" width="176" height="220"/>
+	<SubTexture name="Intro20000" x="1426" y="2" width="176" height="220"/>
+	<SubTexture name="Intro20001" x="1426" y="2" width="176" height="220"/>
+	<SubTexture name="Intro20002" x="1604" y="2" width="176" height="220"/>
+	<SubTexture name="Intro20003" x="1782" y="2" width="176" height="220"/>
+	<SubTexture name="Intro20004" x="2" y="224" width="176" height="220"/>
+	<SubTexture name="Intro20005" x="180" y="224" width="176" height="220"/>
+	<SubTexture name="Intro20006" x="358" y="224" width="176" height="220"/>
+	<SubTexture name="Intro20007" x="536" y="224" width="176" height="220"/>
+	<SubTexture name="Intro20008" x="714" y="224" width="176" height="220"/>
+	<SubTexture name="Intro20009" x="892" y="224" width="176" height="220"/>
+	<SubTexture name="Intro20010" x="1070" y="224" width="176" height="220"/>
+	<SubTexture name="Intro20011" x="1248" y="224" width="176" height="220"/>
+	<SubTexture name="Intro20012" x="1248" y="224" width="176" height="220"/>
+	<SubTexture name="Intro20013" x="1426" y="224" width="176" height="220"/>
+	<SubTexture name="Intro20014" x="1604" y="224" width="176" height="220"/>
+	<SubTexture name="Intro20015" x="1604" y="224" width="176" height="220"/>
+	<SubTexture name="Intro20016" x="1604" y="224" width="176" height="220"/>
+	<SubTexture name="Intro20017" x="1604" y="224" width="176" height="220"/>
+	<SubTexture name="Intro20018" x="1604" y="224" width="176" height="220"/>
+	<SubTexture name="Intro20019" x="1604" y="224" width="176" height="220"/>
+	<SubTexture name="Intro20020" x="1604" y="224" width="176" height="220"/>
+	<SubTexture name="Intro20021" x="1604" y="224" width="176" height="220"/>
+	<SubTexture name="Intro20022" x="1604" y="224" width="176" height="220"/>
+	<SubTexture name="Intro20023" x="1604" y="224" width="176" height="220"/>
+	<SubTexture name="Intro20024" x="1604" y="224" width="176" height="220"/>
+	<SubTexture name="Intro20025" x="1604" y="224" width="176" height="220"/>
+	<SubTexture name="Intro20026" x="1604" y="224" width="176" height="220"/>
+	<SubTexture name="Intro20027" x="1604" y="224" width="176" height="220"/>
+	<SubTexture name="Intro20028" x="1604" y="224" width="176" height="220"/>
+	<SubTexture name="Intro20029" x="1604" y="224" width="176" height="220"/>
+	<SubTexture name="IntroIdle0000" x="2" y="2" width="176" height="220"/>
+	<SubTexture name="IntroTwitch0000" x="892" y="2" width="176" height="220"/>
+	<SubTexture name="IntroTwitch0001" x="892" y="2" width="176" height="220"/>
+	<SubTexture name="IntroTwitch0002" x="1070" y="2" width="176" height="220"/>
+	<SubTexture name="IntroTwitch0003" x="1248" y="2" width="176" height="220"/>
+	<SubTexture name="IntroTwitch0004" x="1426" y="2" width="176" height="220"/>
+	<SubTexture name="IntroTwitch0005" x="1426" y="2" width="176" height="220"/>
+	<SubTexture name="IntroTwitch0006" x="1426" y="2" width="176" height="220"/>
+	<SubTexture name="IntroTwitch0007" x="1426" y="2" width="176" height="220"/>
+	<SubTexture name="IntroTwitch0008" x="1426" y="2" width="176" height="220"/>
+	<SubTexture name="IntroTwitch0009" x="1426" y="2" width="176" height="220"/>
+	<SubTexture name="IntroTwitch0010" x="1426" y="2" width="176" height="220"/>
+</TextureAtlas>

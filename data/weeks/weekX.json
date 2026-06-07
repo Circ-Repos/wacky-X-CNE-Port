@@ -1,0 +1,41 @@
+{
+	"songs": [
+		[
+			"Subturfuge (wacky mix)",
+			"2011x",
+			[
+				255,
+				93,
+				93
+			]
+		],
+        [
+			"expecting you",
+			"2011x",
+			[
+				255,
+				93,
+				93
+			]
+		]
+	],
+	"hiddenUntilUnlocked": false,
+	"hideFreeplay": false,
+	"weekBackground": "stage",
+	"difficulties": "normal",
+	"weekCharacters": [
+		"dad",
+		"bf",
+		"gf"
+	],
+	"storyName": "Your New Week",
+	"weekName": "Custom Week",
+	"freeplayColor": [
+		146,
+		113,
+		253
+	],
+	"hideStoryMode": false,
+	"weekBefore": "tutorial",
+	"startUnlocked": true
+}

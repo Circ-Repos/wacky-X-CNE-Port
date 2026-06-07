@@ -1,0 +1,5 @@
+<menu name="Wacky X Settings" desc="Change between Wacky X being Serious or Subterfuge">
+    <checkbox id="hesHereNow" name="Enable *Him*" />
+    <checkbox id="completedEXESong" name="beat the fucking song?" />
+
+</menu>

@@ -1,0 +1,11 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="buttonsX.png">
+	<!-- Created with Adobe Animate version 22.0.0.93 -->
+	<!-- http://www.adobe.com/products/animate.html -->
+	<SubTexture name="credits hover0000" x="393" y="422" width="389" height="163"/>
+	<SubTexture name="credits idle0000" x="2" y="422" width="389" height="163"/>
+	<SubTexture name="options hover0000" x="392" y="587" width="388" height="162"/>
+	<SubTexture name="options idle0000" x="2" y="587" width="388" height="162"/>
+	<SubTexture name="song hover0000" x="2" y="2" width="708" height="224"/>
+	<SubTexture name="song idle0000" x="2" y="228" width="702" height="192"/>
+</TextureAtlas>

@@ -1,0 +1,7 @@
+<!DOCTYPE codename-engine-character>
+<character x="-120" y="620" sprite="Xwacky-fakeout" scale="3" antialiasing="false" camx="260" camy="-286" icon="2017x" color="#000000">
+	<anim name="idle" anim="IntroIdle" x="-110" y="100"/>
+	<anim name="introPart1" anim="Intro1" x="-110" y="100" fps="12"/>
+	<anim name="introTwitch" anim="IntroTwitch" x="-108" y="99"/>
+	<anim name="introPart2" anim="Intro2" x="-108" y="99"/>
+</character>

@@ -1,0 +1,15 @@
+{
+	"customValues": {},
+	"color": "#9271FD",
+	"opponentModeAllowed": false,
+	"icon": "2017x",
+	"difficulties": [
+		"normal"
+	],
+	"coopAllowed": false,
+	"stepsPerBeat": 4,
+	"displayName": "Subterfuge (Wacky Mix)",
+	"beatsPerMeasure": 4,
+	"needsVoices": true,
+	"bpm": 100
+}

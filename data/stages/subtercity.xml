@@ -1,0 +1,6 @@
+<!DOCTYPE codename-engine-stage>
+<stage zoom="0.8" name="subtercity" folder="backrounds/subtercity/" startCamPosY="850" startCamPosX="1000">
+	<girlfriend x="2400" y="350"/>
+	<dad x="200" y="480"/>
+	<boyfriend x="800" y="490" camyoffset="-10"/>
+</stage>

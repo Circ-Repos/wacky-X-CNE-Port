@@ -1,0 +1,10 @@
+<!DOCTYPE codename-engine-character>
+<character x="260" y="360" scale="3" antialiasing="false" flipX="true" camx="60" camy="60" isPlayer="true" icon="dahlia" color="#414141" flipx="true">
+	<anim name="idle" anim="idle instance"/>
+	<anim name="singLEFT" anim="left instance" x="63" y="-15"/>
+	<anim name="singDOWN" anim="down instance" x="11" y="-22"/>
+	<anim name="singUP" anim="up instance" x="-5" y="30"/>
+	<anim name="singRIGHT" anim="right instance" x="16" y="-6"/>
+	<anim name="hurt1" anim="hurtL instance" x="100" y="50" fps="48"/>
+	<anim name="hurt2" anim="hurtR instance" x="50" y="20" fps="48"/>
+</character>

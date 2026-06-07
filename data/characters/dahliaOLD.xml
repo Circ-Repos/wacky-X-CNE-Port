@@ -1,0 +1,14 @@
+<!DOCTYPE codename-engine-character>
+<character x="240" y="360" sprite="OLDdahlia" scale="3" antialiasing="false" flipX="true" camx="60" camy="80" isPlayer="true" icon="dahliaold" color="#414141" flipx="true">
+	<anim name="idle" anim="dahliaidle"/>
+	<anim name="singLEFT" anim="dahlialeft" x="15" y="-3"/>
+	<anim name="singDOWN" anim="dahliadown" x="1" y="-5"/>
+	<anim name="singUP" anim="dahliaup" x="-5" y="6"/>
+	<anim name="singRIGHT" anim="dahliaright" x="-5" y="-1"/>
+	<anim name="huh" anim="dahliahuh" x="1" y="4"/>
+	<anim name="idle-alt" anim="dahliaaltidle"/>
+	<anim name="singLEFT-alt" anim="dahliaaltleft" x="15" y="-3"/>
+	<anim name="singDOWN-alt" anim="dahliaaltdown" x="1" y="-5"/>
+	<anim name="singUP-alt" anim="dahliaaltup" x="-5" y="6"/>
+	<anim name="singRIGHT-alt" anim="dahliaaltright" x="-5" y="-1"/>
+</character>

@@ -1,0 +1,9 @@
+<!DOCTYPE codename-engine-character>
+<character y="300" sprite="Xwacky" scale="3" icon="2011x" antialiasing="false" camx="-190" camy="-50" color="#1223DF">
+	<anim name="idle" anim="idle"/>
+	<anim name="singLEFT" anim="left" x="75" y="-10"/>
+	<anim name="singDOWN" anim="down" y="-46"/>
+	<anim name="singUP" anim="up" x="-7" y="95"/>
+	<anim name="singRIGHT" anim="right" x="-15" y="-26"/>
+	<anim name="laugh" anim="laugh" x="55" y="10"/>
+</character>

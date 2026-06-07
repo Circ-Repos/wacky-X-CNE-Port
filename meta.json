@@ -1,0 +1,16 @@
+{
+    "name": "\"wacky\" X",
+    "description": "An OC mod featuring the various characters by MaxOKE in many wacky scenarios! ",
+    "global": false,
+
+    "discordClientID": "1474466885042180287",
+    "windowTitle": "\"wacky\" X",
+    "iconFile": "icon64",
+    "defaultTransition": "WackyArrow",
+    
+    "stateRedirects": {
+        "MainMenuState": "MainMenuState",
+        "TitleState": "TitleState",
+        "CreditsState": "Credits"
+    }
+}

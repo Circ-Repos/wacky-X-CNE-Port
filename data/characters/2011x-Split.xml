@@ -1,0 +1,8 @@
+<!DOCTYPE codename-engine-character>
+<character sprite="XwackySplit" antialiasing="false" x="400" y="-400" camx="-150" camy="37" icon="2011x" color="#1223DF">
+	<anim name="idle" anim="X Idle" loop="true"/>
+	<anim name="singDOWN" anim="X Down" x="45" y="-35"/>
+	<anim name="singLEFT" anim="X Left" x="135" y="65"/>
+	<anim name="singRIGHT" anim="X Right" x="95" y="-65"/>
+	<anim name="singUP" anim="X Up" x="60" y="105"/>
+</character>
