@@ -1,9 +1,8 @@
-import funkin.backend.Difficulty;
-import funkin.backend.PlayerSettings;
-import funkin.utils.CameraUtil;
 import funkin.states.MainMenuState;
-import funkin.states.options.OptionsState;
-
+import funkin.options.OptionsMenu;
+import flixel.text.FlxTextBorderStyle;
+import flixel.text.FlxText;
+import flixel.text.FlxTextAlign;
 import flixel.addons.transition.FlxTransitionableState;
 import flixel.addons.display.FlxBackdrop;
 
@@ -12,12 +11,12 @@ import haxe.Json;
 import sys.io.File;
 
 var movable = false;
+var camPause:FlxCamera;
 
 // Sound files
 var scrollSnd = Paths.sound('scrollMenu');
 var confirmSnd = Paths.sound('confirmMenu');
 var backSnd = Paths.sound('cancelMenu');
-var controls = PlayerSettings.player1.controls;
 
 //
 var curSelected = 0;
@@ -26,19 +25,28 @@ var buttons:FlxTypedGroup;
 // Assets
 var imagePath = 'menus/pauseMenu/';
 var options = ['resume', 'restart', 'options', 'exit'];
-
-function onCreate()
+var songName:String = PlayState.SONG.meta.displayName;
+function create(e)
 {
-	var composer = getComposer(PlayState.SONG.song.toLowerCase());
-	
+	e.cancel();
+
+	FlxG.sound.play(Paths.sound('wacky_pause'), 0.7);
+
+	camPause = new FlxCamera();
+	camPause.bgColor = 0x00000000;
+	FlxG.cameras.add(camPause, false);
+	camPause.alpha = 1;
+	cameras = [camPause];
+
+	var composer = getComposer();
 	overlay = new FlxSprite().makeGraphic(1280, 720, 0xFF1D1D1D);
 	overlay.alpha = 0;
-	overlay.camera = CameraUtil.lastCamera;
+	overlay.camera = camPause;
 	add(overlay);
 	FlxTween.tween(overlay, {alpha: 0.75}, 0.25, {ease: FlxEase.linear});
 	
 	grid = new FlxBackdrop(Paths.image(imagePath + 'pauseGrid'), FlxAxes.XY, 0, 0);
-	grid.camera = CameraUtil.lastCamera;
+	grid.camera = camPause;
 	grid.scale.set(6, 6);
 	grid.antialiasing = false;
 	grid.alpha = 0;
@@ -47,7 +55,7 @@ function onCreate()
 	FlxTween.tween(grid, {alpha: 0.5}, 0.25, {ease: FlxEase.linear});
 	
 	topSpike = new FlxBackdrop(Paths.image(imagePath + 'pauseHorzSpike'), FlxAxes.X);
-	topSpike.camera = CameraUtil.lastCamera;
+	topSpike.camera = camPause;
 	topSpike.velocity.x = 40;
 	topSpike.x = 30;
 	topSpike.y = -200;
@@ -58,7 +66,7 @@ function onCreate()
 	FlxTween.tween(topSpike, {y: 0}, 0.3, {ease: FlxEase.quintOut});
 	
 	botSpike = new FlxBackdrop(Paths.image(imagePath + 'pauseHorzSpike'), FlxAxes.X);
-	botSpike.camera = CameraUtil.lastCamera;
+	botSpike.camera = camPause;
 	botSpike.velocity.x = 40;
 	botSpike.flipY = true;
 	botSpike.y = 752;
@@ -69,7 +77,7 @@ function onCreate()
 	FlxTween.tween(botSpike, {y: 552}, 0.3, {ease: FlxEase.quintOut});
 	
 	pausedText = new FlxSprite(-500, 30).loadGraphic(Paths.image(imagePath + 'pauseText'));
-	pausedText.camera = CameraUtil.lastCamera;
+	pausedText.camera = camPause;
 	pausedText.scale.set(3, 3);
 	pausedText.antialiasing = false;
 	pausedText.updateHitbox();
@@ -78,7 +86,7 @@ function onCreate()
 	
 	if (FlxG.save.data.hesHereNow) warmlyText = new FlxBackdrop(Paths.image(imagePath + 'pausePlay'), FlxAxes.X);
 	else warmlyText = new FlxBackdrop(Paths.image(imagePath + 'pauseWarmly'), FlxAxes.X);
-	warmlyText.camera = CameraUtil.lastCamera;
+	warmlyText.camera = camPause;
 	warmlyText.x += 750;
 	warmlyText.y = 610;
 	warmlyText.velocity.x = -60;
@@ -90,7 +98,7 @@ function onCreate()
 	FlxTween.tween(warmlyText, {alpha: 1}, 5, {ease: FlxEase.linear, startDelay: 2});
 	
 	bar = new FlxSprite(-800, 0).loadGraphic(Paths.image(imagePath + 'pauseSidebar'));
-	bar.camera = CameraUtil.lastCamera;
+	bar.camera = camPause;
 	bar.scale.set(3, 3);
 	bar.antialiasing = false;
 	bar.updateHitbox();
@@ -99,12 +107,12 @@ function onCreate()
 	
 	txt1 = new FlxText();
 	txt1.setFormat(Paths.font('calibrib.ttf'), 64, FlxColor.WHITE, FlxTextAlign.RIGHT, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
-	txt1.text = 'SONG: ' + songName + ' | ' + Difficulty.getCurrentDifficultyString().toUpperCase();
+	txt1.text = 'SONG: ' + songName + ' | ' + PlayState.difficulty.toUpperCase();
 	txt1.borderSize = 6;
 	txt1.scale.set(0.5, 0.5);
 	txt1.updateHitbox();
 	txt1.setPosition(1800, 120);
-	txt1.camera = CameraUtil.lastCamera;
+	txt1.camera = camPause;
 	add(txt1);
 	FlxTween.tween(txt1, {x: 1260 - txt1.width}, 0.4, {ease: FlxEase.quintOut, startDelay: 0.2});
 	
@@ -115,7 +123,7 @@ function onCreate()
 	txt2.scale.set(0.5, 0.5);
 	txt2.updateHitbox();
 	txt2.setPosition(1800, txt1.y + 40);
-	txt2.camera = CameraUtil.lastCamera;
+	txt2.camera = camPause;
 	add(txt2);
 	FlxTween.tween(txt2, {x: 1260 - txt2.width}, 0.4, {ease: FlxEase.quintOut, startDelay: 0.25});
 	
@@ -127,12 +135,12 @@ function onCreate()
 	txt3.updateHitbox();
 	txt3.setPosition(1800, txt2.y + 40);
 	txt3.x -= txt3.width;
-	txt3.camera = CameraUtil.lastCamera;
+	txt3.camera = camPause;
 	add(txt3);
 	FlxTween.tween(txt3, {x: 1260 - txt3.width}, 0.4, {ease: FlxEase.quintOut, startDelay: 0.3});
 	
 	cursor = new FlxSprite(0, 0).loadGraphic(Paths.image(imagePath + 'pauseCursor'));
-	cursor.camera = CameraUtil.lastCamera;
+	cursor.camera = camPause;
 	cursor.scale.set(3, 3);
 	cursor.antialiasing = false;
 	cursor.visible = false;
@@ -154,7 +162,7 @@ function onCreate()
 		sprite.scale.set(3, 3);
 		sprite.updateHitbox();
 		sprite.y += 150 * i;
-		sprite.camera = CameraUtil.lastCamera;
+		sprite.camera = camPause;
 		sprite.ID = i;
 		sprite.antialiasing = false;
 		buttons.add(sprite);
@@ -162,7 +170,7 @@ function onCreate()
 		FlxTween.tween(sprite, {x: sprite.x + 594 + (12 * i)}, 0.42, {ease: FlxEase.quintOut, startDelay: 0.02 * i});
 	}
 	
-	FlxTimer.wait(0.5, () -> {
+	new FlxTimer().start(0.5, (_) -> {
 		cursor.visible = true;
 		movable = true;
 		changeOption(0);
@@ -171,13 +179,13 @@ function onCreate()
 	pauseMusic = new FlxSound();
 	pauseMusic.loadEmbedded(Paths.music('breakfast'), true, true);
 	pauseMusic.volume = 0;
-	FlxTimer.wait(0.5, pauseMusic.play);
+	new FlxTimer().start(0.5, pauseMusic.play);
 	FlxG.sound.list.add(pauseMusic);
 }
 
 var overlapping:Bool;
 
-function onUpdate(elapsed)
+function update(elapsed)
 {
 	if (pauseMusic.volume < 0.5) pauseMusic.volume += 0.04 * elapsed;
 	
@@ -198,9 +206,9 @@ function onUpdate(elapsed)
 			close();
 		}
 		
-		if (controls.UI_UP_P) changeOption(-1);
+		if (controls.UP_P) changeOption(-1);
 		
-		if (controls.UI_DOWN_P) changeOption(1);
+		if (controls.DOWN_P) changeOption(1);
 		
 		if (controls.ACCEPT) select();
 	}
@@ -248,41 +256,25 @@ function select()
 	{
 		case 'resume':
 			FlxG.sound.play(confirmSnd, 0.7);
-			FlxTimer.wait(0.5, close);
+			new FlxTimer().start(0.5, close);
 		case 'restart':
 			PlayState.instance.paused = true;
-			PlayState.instance.audio.volume = 0;
-			PlayState.instance.camGame.fade(FlxColor.BLACK, 0.25);
-			PlayState.instance.camHUD.fade(FlxColor.BLACK, 0.25);
 			FlxG.sound.play(backSnd, 0.7);
-			
-			// FlxTransitionableState.skipNextTransIn = true;
-			// FlxTransitionableState.skipNextTransOut = true;
-			
-			PlayState.prepareForSong(songName, PlayState.storyMeta.difficulty, false);
-			FlxTimer.wait(0.4, FlxG.resetState);
+			PlayState.instance.registerSmoothTransition();
+			FlxG.resetState();
 		case 'options':
 			FlxG.sound.play(confirmSnd, 0.7);
 			PlayState.instance.camGame.fade(FlxColor.BLACK, 0.25);
 			PlayState.instance.camHUD.fade(FlxColor.BLACK, 0.25);
-			PlayState.prepareForSong(songName, PlayState.storyMeta.difficulty, false);
-			FlxTimer.wait(0.4, () -> {
-				FlxG.switchState(() -> {
-					new OptionsState();
-				});
+			new FlxTimer().start(0.4, (_) -> {
+				FlxG.switchState(new OptionsMenu());
 			});
-			OptionsState.onPlayState = true;
 		case 'exit':
-			PlayState.deathCounter = 0;
-			FlxG.sound.play(backSnd, 0.7);
-			
+			FlxG.sound.play(backSnd, 0.7);			
 			PlayState.instance.camGame.fade(FlxColor.BLACK, 0.25);
 			PlayState.instance.camHUD.fade(FlxColor.BLACK, 0.25);
-			FlxTimer.wait(0.4, () -> {
-				FlxG.switchState(() -> {
-					FunkinSound.playMusic(Paths.music('freakyMenu'));
-					new MainMenuState();
-				});
+			new FlxTimer().start(0.4, () -> {
+				FlxG.switchState(new MainMenuState());
 			});
 	}
 }
@@ -307,18 +299,16 @@ function byeHUD()
 	}
 }
 
-function onDestroy()
+function destroy()
 {
 	FlxTween.cancelTweensOf(pauseMusic);
 	pauseMusic.volume = 0;
 	pauseMusic.destroy();
 }
 
-function getComposer(song):String
+function getComposer():String
 {
-	var rawJson = File.getContent(Paths.modFolders(StringTools.replace('songs/' + song + '/data/metadata.json', ' ', '-')));
-	var data = Json.parse(rawJson);
-	
-	var comp = data.composer;
-	return comp;
+	if(PlayState.SONG.meta.customValues != null && Reflect.hasField(PlayState.SONG.meta.customValues, 'composer')){	
+		return PlayState.SONG.meta.customValues.composer;
+	}
 }

@@ -1,31 +1,30 @@
-import funkin.api.DiscordClient;
+// import funkin.api.DiscordClient;
 import funkin.states.TitleState;
 import funkin.backend.PlayerSettings;
 
 import flixel.addons.transition.FlxTransitionableState;
 
-var controls = PlayerSettings.player1.controls;
 var skipped:Bool = false;
 var controllable:Bool = false;
 
-function onCreate()
+function create()
 {
 	FlxG.sound.music.stop();
 	Paths.sound('tap');
 	
-	DiscordClient.changePresence('Played my song.');
+	//DiscordClient.changePresence('Played my song.');
 	
-	video = new FunkinVideoSprite();
-	video.onFormat(() -> {
-		video.screenCenter();
-		video.antialiasing = true;
-	});
-	video.scale.set(0.66, 0.66);
-	video.load(Paths.video('endscreen'));
-	video.onEnd(() -> {
-		end();
-	});
-	add(video);
+	// video = new FunkinVideoSprite();
+	// video.onFormat(() -> {
+	// 	video.screenCenter();
+	// 	video.antialiasing = true;
+	// });
+	// video.scale.set(0.66, 0.66);
+	// video.load(Paths.video('endscreen'));
+	// video.onEnd(() -> {
+	// 	end();
+	// });
+	// add(video);
 	
 	FlxTimer.wait(0.5, () -> {
 		video.play();
@@ -36,7 +35,7 @@ function onCreate()
 	});
 }
 
-function onUpdate(elapsed)
+function update(elapsed)
 {
 	if (controllable && controls.ACCEPT)
 	{

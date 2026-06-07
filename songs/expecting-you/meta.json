@@ -1,6 +1,10 @@
 {
 	"color": "#9271FD",
-	"customValues": {},
+	"customValues": {
+		"composer": "MaxOKE",
+		"diffRating": 6,
+		"wackyStyle": true
+	},
 	"opponentModeAllowed": false,
 	"difficulties": [
 		"normal"

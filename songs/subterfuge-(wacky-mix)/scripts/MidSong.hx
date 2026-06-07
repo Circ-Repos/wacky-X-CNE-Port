@@ -3,7 +3,7 @@ import modchart.Manager;
 import modchart.engine.PlayField;
 import flixel.tweens.FlxTweenType;
 import modchart.Config;
-
+import funkin.savedata.FunkinSave;
 //import extensions.flixel.FlxCameraEx;
 
 public var camDad:FlxCamera;
@@ -14,6 +14,13 @@ function create()
 	modManager = new Manager();
     state.add(modManager);
 	Config.HOLDS_BEHIND_STRUM = true;
+	Config.OPTIMIZE_HOLDS = true;
+	PlayState.SONG.meta.displayName = 'Subterfuge (Wacky Mix)';
+	dadCam = [500, 850];
+
+	// cubeofdebug = new FunkinSprite(dadCam[0],dadCam[1]);
+	// cubeofdebug.makeGraphic(50,50,FlxColor.RED);
+	// add(cubeofdebug);
 
 	camDad = new FlxCamera(0, 0, 1280, 720);
 	camDad.bgColor = 0x0;
@@ -82,22 +89,22 @@ function postCreate()
 	// 	}
 	// 	cameraSpeed = 0.8;
 	// });
-	
+	// remove(cubeofdebug);
+	// insert(999,cubeofdebug);
 }
-
-function onSongEnd()
+function onSongEnd(e)
 {
-	// var song = Highscore.formatSong('expecting you', 1);
-	// Highscore.setScore(song, PlayState.instance.songScore);
-	
+	e.cancel();
+
+	FunkinSave.setSongHighscore('expecting you', 'normal',null, PlayState.instance.songScore);
 	FlxG.save.data.completedEXESong = true;
 	
 	FlxTransitionableState.skipNextTransIn = true;
 	FlxTransitionableState.skipNextTransOut = true;
-	
-	//FlxG.switchState(new ScriptedState('VideoCredits'));
-	//return Function_Stop;
+	camHUD.alpha = 0;
+	FlxG.switchState(new ModState('VideoCredits'));
 }
+
 function middleCam(value1:String){
 	switch (value1.toLowerCase())
 	{
@@ -182,6 +189,7 @@ function stepHit(curStep){
 			defaultCamZoom = 0.86;
 
 		case 144:
+			FlxTween.cancelTweensOf(FlxG.camera);
 			FlxTween.tween(FlxG.camera, {zoom: 0.8}, 2.8, {ease: FlxEase.circOut});
 			defaultCamZoom = 0.8;
 
@@ -213,6 +221,7 @@ function stepHit(curStep){
 			PlayState.instance.accuracy = 0;
 			PlayState.instance.accuracyPressedNotes = 0;
 			PlayState.instance.totalAccuracyAmount = 0;
+			PlayState.SONG.meta.displayName = 'eXpeCtINg YoU';
 			//PlayState.instance.hits = [];
 			//PlayState.curRating = '[N/A]';
 
@@ -357,6 +366,7 @@ function stepHit(curStep){
 		case 1744:
 			//triggerEventNote('Middle Camera', "off", "");
 			//triggerEventNote('City Static', 'dark', '');
+			middleCam('off');	
 			cityStat('dark');
 			FlxG.camera.fade(FlxColor.BLACK, 1.6);
 
@@ -424,6 +434,8 @@ function stepHit(curStep){
 			for(i in strumLines.members[0]) i.visible = false;
 
 		case 2416:
+			remove(blackScr, true);
+			insert(999, blackScr);
 			blackScr.visible = true;
 			blackScr.screenCenter();
 	}

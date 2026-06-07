@@ -34,13 +34,13 @@ function postCreate(){
     }
     camFollowINSTANT = new FlxObject(0, 0, 2, 2);
     add(camFollowINSTANT);
-    baseCamX = camTargetX = 240;
-    baseCamY = camTargetY = 850;
-    FlxG.camera.scroll.x = 240;
-    FlxG.camera.scroll.y = 850;
+    baseCamX = camTargetX = dadCam[0];
+    baseCamY = camTargetY = dadCam[1];
+    FlxG.camera.scroll.x = dadCam[0];
+    FlxG.camera.scroll.y = dadCam[1];
     FlxG.camera.snapToTarget();
 
-    camFollowINSTANT.setPosition(240, 850);
+    camFollowINSTANT.setPosition(dadCam[0], dadCam[1]);
 
 }
 

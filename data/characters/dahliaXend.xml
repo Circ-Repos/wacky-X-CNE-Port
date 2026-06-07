@@ -1,4 +1,4 @@
 <!DOCTYPE codename-engine-character>
-<character sprite="dahliaXend" icon="dahlia" scale="1" y="0" antialiasing="true" camx="-73" camy="-22" flipx="true" color="#414141">
+<character sprite="dahliaXend" icon="dahlia" scale="1" x="650" y="0" antialiasing="true" camx="-73" camy="-22" flipx="true" color="#414141">
 	<anim name="idle" anim="dahliawakeup" />
 </character>

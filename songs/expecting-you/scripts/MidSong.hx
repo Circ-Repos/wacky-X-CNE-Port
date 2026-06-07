@@ -1,9 +1,20 @@
 import flixel.addons.transition.FlxTransitionableState;
+import modchart.Manager;
+import modchart.engine.PlayField;
+import flixel.tweens.FlxTweenType;
+import modchart.Config;
+
 var camDad:FlxCamera;
 var camBf:FlxCamera;
 
 function create()
 {
+	modManager = new Manager();
+    state.add(modManager);
+	Config.HOLDS_BEHIND_STRUM = true;
+	Config.OPTIMIZE_HOLDS = true;
+	dadCam = [500, 850];
+
 	camDad = new FlxCamera(0, 0, 1280, 720);
 	camDad.bgColor = 0x0;
 	camDad.x = -640;
@@ -285,8 +296,9 @@ function stepHit(curStep){
 	case 1408:
 		//triggerEventNote('Middle Camera', "off", "");
 		middleCam('off');	
+		cityStat('dark');
 		//triggerEventNote('City Static', 'dark', '');
-		// temp disable FlxG.camera.fade(FlxColor.BLACK, 1.6);
+		FlxG.camera.fade(FlxColor.BLACK, 1.6);
 
 	case 1409:
 		//triggerEventNote('City Static', 'static', '');
@@ -361,19 +373,13 @@ function stepHit(curStep){
 
 }
 }
-function onEndSong()
+function onSongEnd(e)
 {
-	if (FlxG.save.data.completedEXESong == false)
-	{
-		// var song = Highscore.formatSong('expecting you', 1);
-		// Highscore.setScore(song, PlayState.instance.songScore);
-		
-		FlxG.save.data.completedEXESong = true;
-		
-		FlxTransitionableState.skipNextTransIn = true;
-		FlxTransitionableState.skipNextTransOut = true;
-		
-		// FlxG.switchState(new ScriptedState('VideoCredits'));
-		// return Function_Stop;
-	}
+	e.cancel();
+
+	FlxG.save.data.completedEXESong = true;
+	FlxTransitionableState.skipNextTransIn = true;
+	FlxTransitionableState.skipNextTransOut = true;
+	camHUD.alpha = 0;
+	FlxG.switchState(new ModState('VideoCredits'));
 }

@@ -16,6 +16,7 @@ import flixel.addons.transition.FlxTransitionableState;
 import flixel.text.FlxText;
 import openfl.display.BlendMode;
 import funkin.menus.ModSwitchMenu;
+import funkin.backend.system.Controls.Control;
 
 var movable = true;
 var curSelected = 0;
@@ -77,8 +78,6 @@ function create()
 	persistentUpdate = true;
 	
 	DiscordUtil.call("onMenuLoaded", ["Main Menu"]);
-	
-	//DiscordClient.changePresence('Main Menu');
 	
 	add(new FunkinSprite().makeGraphic(1280, 720, 0xFF191921));
 	
@@ -152,17 +151,18 @@ function create()
 	logoHitbox.updateHitbox();
 	logoHitbox.visible = false;
 	add(logoHitbox);
+    var key = [controls.getKeyName(Control.SWITCHMOD)];
 	
-	infoTxt = new FlxText(0, 670, null, '${Flags.VERSION_MESSAGE}\nWACKY X DEMO\n NOT ON NMV', 16);
+	infoTxt = new FlxText(0, 670, null, '${Flags.VERSION_MESSAGE} - WACKY X DEMO PORT\nPRESS ${key} TO SWITCH MODS\nNOT ON NMV', 16);
 	infoTxt.setFormat(Paths.font("Cageroll-Standard.otf"), 16, FlxColor.BLACK, FlxTextAlign.RIGHT);
 	infoTxt.scrollFactor.set();
-	infoTxt.x = 1270 - infoTxt.width;
+	infoTxt.x = 1280 - infoTxt.width;
 	add(infoTxt);
 	
-	//var songScore = Highscore.getScore('expecting you', 1);
-	var songScore:SongHighscore = FunkinSave.getSongHighscore('expecting you', 'normal', 0);
-	var songScore = 0; //temp
-	scoreTxt = new FlxText(1040, 240, null, "HIGH SCORE: " + songScore);
+	var saveData:SongHighscore = FunkinSave.getSongHighscore('expecting you', 'normal');
+	var score  = (saveData != null) ? saveData.score : 0;
+
+	scoreTxt = new FlxText(1040, 240, null, "HIGH SCORE: " + score);
 	scoreTxt.setFormat(Paths.font("Cageroll-Standard.otf"), 24, FlxColor.BLACK, FlxTextAlign.CENTER);
 	scoreTxt.scrollFactor.set();
 	scoreTxt.x -= (scoreTxt.width / 2);
@@ -346,14 +346,16 @@ function update(elapsed)
 		if (controls.BACK || FlxG.mouse.justPressedRight)
 		{
 			//FlxG.sound.music.volume = 0;
+			FlxG.sound.music.volume -= 5;
+
 			movable = false;
 			FlxG.sound.play(backSnd, 0.7);
 			FlxG.camera.fade(FlxColor.BLACK, 0.25);
 			timer = new FlxTimer().start(0.75, () -> {
 				FlxTransitionableState.skipNextTransIn = true;
 				FlxTransitionableState.skipNextTransOut = true;
-				
 				FlxG.switchState(new TitleState());
+
 			});
 		}
 	}
@@ -435,7 +437,7 @@ function selectMenu()
 	switch (options[curSelected])
 	{
 		case 'song':
-			if (FlxG.save.data.hesHereNow)
+			if(FlxG.save.data.hesHereNow)
 			{
 				FlxG.sound.music.volume = 0;
 				screenCover.alpha = 1;
@@ -470,8 +472,9 @@ function selectMenu()
 		{
 			case 'song':
 				FlxG.mouse.visible = false;
-				if(FlxG.save.data.hesHeresNow) PlayState.loadSong('expecting-you', 'normal');
-				else PlayState.loadSong('subterfuge-(wacky-mix)', 'normal');
+				var songToLoad:String = 'subterfuge-(wacky-mix)';
+				if(FlxG.save.data.hesHereNow) songToLoad = 'expecting-you';
+				PlayState.loadSong(songToLoad, 'normal');
     			FlxG.switchState(new PlayState());
 			case 'options':
 				FlxG.switchState(new OptionsMenu());

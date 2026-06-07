@@ -1,5 +1,7 @@
 //import funkin.api.DiscordClient;
 //import funkin.backend.PlayerSettings;
+import flixel.addons.transition.FlxTransitionableState;
+
 import funkin.backend.utils.DiscordUtil;
 import funkin.states.MainMenuState;
 import funkin.states.TitleState;
@@ -8,9 +10,10 @@ import flixel.text.FlxTextBorderStyle;
 import flixel.text.FlxText;
 import flixel.text.FlxTextAlign;
 import openfl.display.BlendMode;
+import hxvlc.flixel.FlxVideoSprite;
 
 var skippedIntro:Bool = false;
-var controllable:Bool = false;
+var controllable:Bool = true;
 var introJingle:FlxSound;
 
 function create()
@@ -23,10 +26,10 @@ function create()
 	
 	Paths.music('freakyMenu');
 	Paths.video('start');
+	if(!DiscordUtil.initialized) DiscordUtil.init();
 	DiscordUtil.call("onMenuLoaded", ["Title Screen"]);
-
 	//DiscordClient.changePresence('Title Screen');
-	
+	FlxG.sound.music = null;
 	FlxG.mouse.visible = false;
 	
 	bg = new FlxSprite().makeGraphic(1280, 720, 0xFF191921);
@@ -90,16 +93,28 @@ function create()
 	// 	skipIntro();
 	// });
 	// add(video);
+
+	video = new FlxVideoSprite();
+	video.load(Paths.video('start'));
+	video.bitmap.onFormatSetup.add(() -> {
+		video.setGraphicSize(FlxG.width, FlxG.height);
+		video.updateHitbox();
+		video.screenCenter();
+	});
+	video.antialiasing = true;
+	add(video);
+
 	
 	new FlxTimer().start(0.2, function(tmr:FlxTimer) {
 		introJingle = FlxG.sound.play(Paths.music('wackyxtitle'));
 	});
 
-	// new FlxTimer().start(1.15, function(tmr:FlxTimer) {
-	// 	video.play();
-	// });
-	skipIntro();
-	controllable = true;
+	new FlxTimer().start(1.15, function(tmr:FlxTimer) {
+		video.play();
+	});
+	new FlxTimer().start(1.15 + 5, function(tmr:FlxTimer) {
+		skipIntro();
+	});
 }
 
 var entered:Bool = false;
@@ -118,6 +133,7 @@ function update(elapsed)
 		enterSine += 180 * elapsed;
 		text.alpha = 1 - Math.sin((Math.PI * enterSine) / 180);
 	}
+
 }
 
 function pressEnter()
@@ -156,7 +172,10 @@ function skipIntro()
 		text.visible = true;
 		halftone.visible = true;
 		bg.visible = true;
+		controllable = true;
+
 		skippedIntro = true;
+		video.visible = false;
 		video.stop();
 		video.destroy();
 		FlxG.camera.flash(FlxColor.WHITE, 0.75);

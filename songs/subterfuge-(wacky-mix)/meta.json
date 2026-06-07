@@ -1,5 +1,9 @@
 {
-	"customValues": {},
+	"customValues": {
+		"composer": "MaxOKE",
+		"diffRating": 6,
+		"wackyStyle": true
+	},
 	"color": "#9271FD",
 	"opponentModeAllowed": false,
 	"icon": "2017x",

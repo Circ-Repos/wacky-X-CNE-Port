@@ -107,10 +107,16 @@
 		},
 		{
 			"params": [
-				0
+				"450",
+				"850",
+				4,
+				false,
+				"INSTANT",
+				"Out",
+				"Dad"
 			],
 			"time": 76285.7142857143,
-			"name": "Camera Movement"
+			"name": "Camera Position"
 		},
 		{
 			"params": [
@@ -132,6 +138,19 @@
 			],
 			"time": 77142.8571428571,
 			"name": "Scroll Speed Change"
+		},
+		{
+			"params": [
+				0,
+				0,
+				0,
+				4,
+				false,
+				"CLASSIC",
+				"In"
+			],
+			"time": 77142.8571428571,
+			"name": "Camera Movement"
 		},
 		{
 			"params": [
@@ -418,12 +437,9 @@
 			"name": "Scroll Speed Change"
 		}
 	],
-	"codenameChart": true,
 	"strumLines": [
 		{
 			"keyCount": 4,
-			"strumScale": 1,
-			"position": "dad",
 			"notes": [
 				{
 					"id": 0,
@@ -1897,7 +1913,7 @@
 				},
 				{
 					"id": 2,
-					"sLen": 214.285714285637,
+					"sLen": 214.285714285623,
 					"time": 110357.142857143,
 					"type": 0
 				},
@@ -2479,7 +2495,7 @@
 				},
 				{
 					"id": 0,
-					"sLen": 1607.14285714313,
+					"sLen": 1607.14285714316,
 					"time": 149142.857142857,
 					"type": 0
 				},
@@ -2797,7 +2813,7 @@
 				},
 				{
 					"id": 3,
-					"sLen": 321.428571428638,
+					"sLen": 321.428571428667,
 					"time": 173142.857142857,
 					"type": 0
 				},
@@ -2839,7 +2855,7 @@
 				},
 				{
 					"id": 2,
-					"sLen": 321.428571428638,
+					"sLen": 321.428571428667,
 					"time": 174642.857142857,
 					"type": 0
 				},
@@ -3619,7 +3635,7 @@
 				},
 				{
 					"id": 2,
-					"sLen": 617.647058823699,
+					"sLen": 617.647058823728,
 					"time": 241244.752211735,
 					"type": 0
 				},
@@ -3673,7 +3689,7 @@
 				},
 				{
 					"id": 3,
-					"sLen": 264.705882353039,
+					"sLen": 264.705882353068,
 					"time": 243185.928682323,
 					"type": 0
 				},
@@ -3739,13 +3755,13 @@
 				},
 				{
 					"id": 3,
-					"sLen": 264.70588235269,
+					"sLen": 264.70588235266,
 					"time": 245832.987505852,
 					"type": 0
 				},
 				{
 					"id": 2,
-					"sLen": 264.705882353039,
+					"sLen": 264.705882353068,
 					"time": 246185.928682323,
 					"type": 0
 				},
@@ -3811,7 +3827,7 @@
 				},
 				{
 					"id": 1,
-					"sLen": 264.70588235269,
+					"sLen": 264.70588235266,
 					"time": 248832.987505852,
 					"type": 0
 				},
@@ -3859,7 +3875,7 @@
 				},
 				{
 					"id": 2,
-					"sLen": 2205.88235294135,
+					"sLen": 2205.88235294138,
 					"time": 250421.22279997,
 					"type": 0
 				},
@@ -4008,23 +4024,23 @@
 					"type": 0
 				}
 			],
+			"position": "dad",
+			"strumScale": 1,
+			"strumSpacing": 1,
+			"visible": true,
+			"type": 0,
 			"characters": [
 				"2017x"
 			],
-			"type": 0,
-			"visible": true,
-			"strumSpacing": 1,
 			"strumPos": [
 				0,
 				50
 			],
-			"strumLinePos": 0.25,
-			"vocalsSuffix": "-opp"
+			"vocalsSuffix": "-opp",
+			"strumLinePos": 0.25
 		},
 		{
 			"keyCount": 4,
-			"strumScale": 1,
-			"position": "boyfriend",
 			"notes": [
 				{
 					"id": 0,
@@ -4250,13 +4266,13 @@
 				},
 				{
 					"id": 0,
-					"sLen": 428.571428571566,
+					"sLen": 428.57142857158,
 					"time": 71464.2857142857,
 					"type": 0
 				},
 				{
 					"id": 2,
-					"sLen": 107.142857142971,
+					"sLen": 107.142857142986,
 					"time": 72214.2857142857,
 					"type": 0
 				},
@@ -4316,7 +4332,7 @@
 				},
 				{
 					"id": 1,
-					"sLen": 107.142857142971,
+					"sLen": 107.142857142986,
 					"time": 73714.2857142857,
 					"type": 0
 				},
@@ -4814,7 +4830,7 @@
 				},
 				{
 					"id": 3,
-					"sLen": 214.285714285608,
+					"sLen": 214.285714285594,
 					"time": 112607.142857143,
 					"type": 0
 				},
@@ -4910,7 +4926,7 @@
 				},
 				{
 					"id": 1,
-					"sLen": 321.428571426586,
+					"sLen": 321.428571426091,
 					"time": 116357.142857143,
 					"type": 0
 				},
@@ -6086,7 +6102,7 @@
 				},
 				{
 					"id": 0,
-					"sLen": 535.714285714203,
+					"sLen": 535.714285714173,
 					"time": 193714.285714286,
 					"type": 0
 				},
@@ -6140,7 +6156,7 @@
 				},
 				{
 					"id": 2,
-					"sLen": 321.428571428638,
+					"sLen": 321.428571428667,
 					"time": 197142.857142857,
 					"type": 0
 				},
@@ -7003,30 +7019,33 @@
 					"type": 1
 				}
 			],
+			"position": "boyfriend",
+			"strumScale": 1,
+			"strumSpacing": 1,
+			"visible": true,
+			"type": 1,
 			"characters": [
 				"dahliaOLD"
 			],
-			"type": 1,
-			"visible": true,
-			"strumSpacing": 1,
 			"strumPos": [
 				0,
 				50
 			],
-			"strumLinePos": 0.75,
-			"vocalsSuffix": "-player"
+			"vocalsSuffix": "-player",
+			"strumLinePos": 0.75
 		},
 		{
 			"keyCount": 4,
-			"position": "girlfriend",
 			"notes": [],
+			"position": "girlfriend",
+			"visible": false,
+			"type": 2,
 			"characters": [
 				"gf"
-			],
-			"type": 2,
-			"visible": false
+			]
 		}
 	],
+	"codenameChart": true,
 	"scrollSpeed": 3,
 	"chartVersion": "1.6.0",
 	"stage": "subtercity",

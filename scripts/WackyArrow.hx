@@ -58,5 +58,8 @@ function onLoad()
 		FlxTween.tween(art, {x: -1280}, 0.2, {ease: FlxEase.sineIn, startDelay: 0.08});
 		FlxTween.tween(arrow, {x: -2600}, 0.2, {ease: FlxEase.sineIn, startDelay: 0.08});
 	}
+	if(skipNextTransIn) for(i in [bars, art, arrow]) i.alpha = 0;
+	if(skipNextTransOut) for(i in [bars, art, arrow]) i.alpha = 0;
+
 	FlxTimer.wait(0.4, dispatchFinish);
 }

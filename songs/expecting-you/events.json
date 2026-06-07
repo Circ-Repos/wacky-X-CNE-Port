@@ -1910,6 +1910,19 @@
 		},
 		{
 			"params": [
+				"650",
+				"800",
+				4,
+				false,
+				"CLASSIC",
+				"In",
+				"GF"
+			],
+			"time": 157714.285714286,
+			"name": "Camera Position"
+		},
+		{
+			"params": [
 				false,
 				1.2,
 				4,
@@ -1951,6 +1964,16 @@
 			],
 			"time": 212001.054732744,
 			"name": "Change Character Circ"
+		},
+		{
+			"params": [
+				44444,
+				1,
+				"BEAT",
+				0
+			],
+			"time": 212001.054732744,
+			"name": "Camera Modulo Change"
 		}
 	]
 }

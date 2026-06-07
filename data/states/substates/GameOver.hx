@@ -1,40 +1,46 @@
-import funkin.utils.CameraUtil;
-import funkin.backend.PlayerSettings;
 import funkin.states.MainMenuState;
+import flixel.text.FlxTextBorderStyle;
+import flixel.text.FlxText;
+import flixel.text.FlxTextAlign;
 
-var controls = PlayerSettings.player1.controls;
 var can = true;
+var camDeath = new FlxCamera();
 
-function onCreate()
+function create(e)
 {
+	e.cancel();
+    camDeath = new FlxCamera();
+	camDeath.bgColor = FlxColor.BLACK;
+	camDeath.alpha = 1;
+	FlxG.cameras.add(camDeath, false);
+    camDeath.zoom = 1;
+
 	overlay = new FlxSprite().makeGraphic(1280, 720, 0xFF000000);
-	overlay.camera = CameraUtil.lastCamera;
+	overlay.camera = camDeath;
 	add(overlay);
 	
 	text = new FlxText(0, 0, null, "WANT TO TRY AGAIN?");
 	text.setFormat(Paths.font("Cageroll-Standard.otf"), 60, FlxColor.WHITE, FlxTextAlign.CENTER);
-	text.camera = CameraUtil.lastCamera;
+	text.camera = camDeath;
 	text.screenCenter();
 	add(text);
 	
-	CameraUtil.lastCamera.flash(0xFFFF3C3C, 2.5);
+	camDeath.flash(0xFFFF3C3C, 2.5);
 }
 
-function onUpdate()
+function update()
 {
 	if (can)
 	{
 		if (controls.ACCEPT)
 		{
 			PlayState.instance.paused = true;
-			PlayState.instance.audio.volume = 0;
 			PlayState.instance.camGame.fade(FlxColor.BLACK, 0.25);
 			PlayState.instance.camHUD.fade(FlxColor.BLACK, 0.25);
 			can = false;
 			text.visible = false;
 			FlxG.sound.play(Paths.sound('laugh'), 1);
-			PlayState.prepareForSong(songName, PlayState.storyMeta.difficulty, false);
-			FlxTimer.wait(3, FlxG.resetState);
+			new FlxTimer().start(3, FlxG.resetState);
 		};
 		
 		if (controls.BACK)
@@ -42,10 +48,7 @@ function onUpdate()
 			PlayState.instance.camGame.fade(FlxColor.BLACK, 0.01);
 			PlayState.instance.camHUD.fade(FlxColor.BLACK, 0.01);
 			can = false;
-			FlxG.switchState(() -> {
-				FunkinSound.playMusic(Paths.music('freakyMenu'));
-				new MainMenuState();
-			});
+			FlxG.switchState(new MainMenuState());
 		}
 	}
 }
