@@ -1,5 +1,5 @@
 <!DOCTYPE codename-engine-character>
-<character sprite="dahliaSplit" x="-800" y="-425" antialiasing="false" camx="239" camy="39" isPlayer="true" icon="dahlia" color="#414141" flipx="true">
+<character sprite="dahliaSplit" x="-775" y="-375" antialiasing="false" camx="239" camy="39" isPlayer="true" icon="dahlia" color="#414141" flipx="true">
 	<anim name="idle" anim="Dahlia Idle"/>
 	<anim name="singLEFT" anim="Dahlia Right" x="93" y="2"/>
 	<anim name="singDOWN" anim="Dahlia Down" y="-75"/>

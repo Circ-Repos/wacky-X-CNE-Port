@@ -304,28 +304,24 @@ function stepHit(curStep){
 		//triggerEventNote('City Static', 'static', '');
 
 	case 1504:
+		middleCam('on');
+		opponentCamOffset = playCamOffset = [0, 0, 0, 0];
+		camFollow.setPosition(680, 800);
+		FlxG.camera.snapToTarget();
 		//triggerEventNote('Change Scroll Speed', '1.2', '0.6');
 		for(i in strumLines.members[0].characters) i.camera = camDad;
 		for(i in strumLines.members[1].characters) i.camera = camBf;
 	case 1536:
-		opponentCamOffset = playCamOffset = [0, 0, 0, 0];
 		divide.visible = true;
 		FlxG.camera.fade(0xFFFF8080, 0.01, true);
 		camHUD.flash(0xFFFF8080, 1.6);
-		camFollow.setPosition(680, 800);
-		FlxG.camera.snapToTarget();
-		//triggerEventNote('Change Character', 'boyfriend', 'dahlia-Split');
-		//triggerEventNote('Change Character', 'dad', '2011x-Split');
-
-		// dadGroup.camera = camDad;
-		// boyfriendGroup.camera = camBf;
 
 		FlxG.camera.zoom = 1;
 		defaultCamZoom = 1;
 
 		dad.x += 400;
 		dad.y += 20;
-
+		boyfriend.y = 480;
 		boyfriend.x -= 920;
 		boyfriend.y += 50;
 
@@ -369,17 +365,20 @@ function stepHit(curStep){
 
 		defaultCamZoom = 1;
 	case 2080:
+		remove(blackScr, true);
+		insert(999, blackScr);
 		blackScr.visible = true;
-
+		blackScr.camera = camHUD;
+		blackScr.screenCenter();
 }
 }
 function onSongEnd(e)
 {
-	e.cancel();
+	if(!FlxG.save.data.completedEXESong){
+		FlxG.switchState(new ModState('VideoCredits'));
+		FlxG.save.data.completedEXESong = true;
+		FlxTransitionableState.skipNextTransIn = true;
+		FlxTransitionableState.skipNextTransOut = true;
+	}
 
-	FlxG.save.data.completedEXESong = true;
-	FlxTransitionableState.skipNextTransIn = true;
-	FlxTransitionableState.skipNextTransOut = true;
-	camHUD.alpha = 0;
-	FlxG.switchState(new ModState('VideoCredits'));
 }

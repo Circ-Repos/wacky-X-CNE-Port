@@ -55,15 +55,17 @@ function onPlayerMiss(e)
 function randomHurtAnim()
 {
 	var r:Int = FlxG.random.int(1, 2);
+	boyfriend.playAnim('idle', 'DANCE');
+
 	// sigh
 	if (r == 1)
 	{
-		boyfriend.playAnim('hurt1');
+		boyfriend.playAnim('hurt1', 'MISS');
 		spawnHurt(0);
 	}
 	else
 	{
-		boyfriend.playAnim('hurt2');
+		boyfriend.playAnim('hurt2', 'MISS');
 		spawnHurt(1);
 	}
 }

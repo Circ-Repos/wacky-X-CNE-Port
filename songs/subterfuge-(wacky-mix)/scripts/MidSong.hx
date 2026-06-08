@@ -94,15 +94,13 @@ function postCreate()
 }
 function onSongEnd(e)
 {
-	e.cancel();
-
 	FunkinSave.setSongHighscore('expecting you', 'normal',null, PlayState.instance.songScore);
-	FlxG.save.data.completedEXESong = true;
-	
-	FlxTransitionableState.skipNextTransIn = true;
-	FlxTransitionableState.skipNextTransOut = true;
-	camHUD.alpha = 0;
-	FlxG.switchState(new ModState('VideoCredits'));
+	if(!FlxG.save.data.completedEXESong){
+		FlxG.switchState(new ModState('VideoCredits'));
+		FlxG.save.data.completedEXESong = true;
+		FlxTransitionableState.skipNextTransIn = true;
+		FlxTransitionableState.skipNextTransOut = true;
+	}
 }
 
 function middleCam(value1:String){
@@ -394,6 +392,8 @@ function stepHit(curStep){
 			for(i in strumLines.members[0].characters) i.x += 400;
 			for(i in strumLines.members[0].characters) i.y += 20;
 			for(i in strumLines.members[1].characters) i.x -= 920;
+			for(i in strumLines.members[1].characters) i.y = 450;
+
 			for(i in strumLines.members[1].characters) i.y += 50;
 
 		case 2112:

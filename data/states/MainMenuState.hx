@@ -160,7 +160,9 @@ function create()
 	add(infoTxt);
 	
 	var saveData:SongHighscore = FunkinSave.getSongHighscore('expecting you', 'normal');
-	var score  = (saveData != null) ? saveData.score : 0;
+	trace(saveData);
+	var score = 0;
+	if(saveData != null) score = saveData;
 
 	scoreTxt = new FlxText(1040, 240, null, "HIGH SCORE: " + score);
 	scoreTxt.setFormat(Paths.font("Cageroll-Standard.otf"), 24, FlxColor.BLACK, FlxTextAlign.CENTER);
